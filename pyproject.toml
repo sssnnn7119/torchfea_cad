@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torchfea_cad"
+version = "0.1.0"
+description = "History-based CAD modeling and meshing with OpenCASCADE and Gmsh"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2,<3",
+    "gmsh>=4.15.0,<5",
+    "cadquery-ocp>=8.0.1.1.0,<9",
+]
+
+[project.optional-dependencies]
+torchfea = ["torchfea>=2.0.0", "torch==2.9.1"]
+test = ["pytest>=8", "build"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+torchfea_cad = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

@@ -1,0 +1,4 @@
+include README.md ORIGIN.md
+recursive-include src py.typed
+recursive-include tests *.py
+recursive-include examples *.py
